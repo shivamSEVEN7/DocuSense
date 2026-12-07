@@ -30,17 +30,14 @@ def load_document(file_name: str, file_bytes: bytes):
     if extension not in loaders:
         raise ValueError("Unsupported document format")
 
-    # Generate a unique directory for each document
     document_folder = UPLOAD_DIR / str(uuid4())
     document_folder.mkdir(parents=True, exist_ok=True)
 
-    # Prevent directory traversal through uploaded filenames
     safe_filename = Path(file_name).name
     file_path = document_folder / safe_filename
 
     file_path.write_bytes(file_bytes)
 
-    # Save document details in database
     document = create_document(
         filename=safe_filename,
         storage_path=str(file_path),
@@ -60,15 +57,12 @@ def load_document(file_name: str, file_bytes: bytes):
 
         documents = loader.load()
 
-        # Preserve original filename in metadata
         for doc in documents:
             doc.metadata["source"] = safe_filename
 
-        # Save extracted page count
         page_count = len(documents) if extension == ".pdf" else None
 
         update_document_page_count(document_id, page_count)
-
         update_document_status(document_id, "EXTRACTED")
 
         return {
@@ -77,9 +71,5 @@ def load_document(file_name: str, file_bytes: bytes):
         }
 
     except Exception as e:
-        update_document_status(
-            document_id,
-            "FAILED",
-            str(e)
-        )
+        update_document_status(document_id, "FAILED", str(e))
         raise

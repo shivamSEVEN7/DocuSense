@@ -3,12 +3,12 @@ from dotenv import load_dotenv
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from tenacity import retry, wait_exponential, stop_after_attempt
 
-load_dotenv()  # like reading application.properties; loads GOOGLE_API_KEY
+load_dotenv()
 
 EMBEDDING_MODEL = "models/gemini-embedding-001"
-EMBEDDING_DIM = 768  # must match VECTOR(768) in init.sql
+EMBEDDING_DIM = 768
 
-_embedder = None  # created once and reused (like a singleton @Bean)
+_embedder = None
 
 
 def get_embedder():

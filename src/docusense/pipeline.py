@@ -30,7 +30,7 @@ def _to_rows(document_id, chunks, vectors):
 
 
 def process_document(file_name, file_bytes, on_progress=None):
-    result = load_document(file_name, file_bytes)   # marks FAILED itself on error
+    result = load_document(file_name, file_bytes)
     document_id = result["document_id"]
 
     try:
@@ -42,10 +42,10 @@ def process_document(file_name, file_bytes, on_progress=None):
         for start in range(0, total, BATCH_SIZE):
             batch = chunks[start:start + BATCH_SIZE]
             vectors = embed_texts([c.page_content for c in batch])
-            create_chunks(_to_rows(document_id, batch, vectors))   # saved per batch
+            create_chunks(_to_rows(document_id, batch, vectors))
 
             done = min(start + BATCH_SIZE, total)
-            if on_progress:                                        # like a callback
+            if on_progress:
                 on_progress(done, total)
             if done < total:
                 time.sleep(PAUSE_SECONDS)
@@ -56,7 +56,7 @@ def process_document(file_name, file_bytes, on_progress=None):
                 "chunk_count": total}
 
     except Exception as e:
-        delete_document_chunks(document_id)   # remove partial data
+        delete_document_chunks(document_id)
         update_document_status(document_id, "FAILED", str(e))
         raise
 

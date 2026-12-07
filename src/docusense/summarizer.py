@@ -11,15 +11,11 @@ from docusense.database.repositories.document_repository import (
     save_document_summary,
 )
 
-# Documents up to this many characters (~15K tokens) are summarized in full.
 MAX_FULL_CHARS = 60_000
-
-# Larger documents: pick the most representative chunks with K-Means.
 MAX_CLUSTERS = 15
 MIN_CLUSTERS = 8
 CHUNKS_PER_CLUSTER = 8
 
-# Column positions in document_chunks (see init.sql)
 COL_CHUNK_INDEX = 2
 COL_CONTENT = 3
 COL_EMBEDDING = 5

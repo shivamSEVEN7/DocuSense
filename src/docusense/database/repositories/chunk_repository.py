@@ -3,7 +3,7 @@ from psycopg.types.json import Jsonb
 
 
 def _vector(embedding):
-    """Convert a Python list of floats into pgvector's text format: '[0.1,0.2,...]'."""
+    """Convert a Python list of floats into pgvector's text format."""
     if embedding is None:
         return None
     return "[" + ",".join(str(x) for x in embedding) + "]"

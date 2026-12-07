@@ -1,8 +1,8 @@
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-CHUNK_SIZE = 1000      # characters per chunk
-CHUNK_OVERLAP = 150    # characters shared between neighbouring chunks
+CHUNK_SIZE = 1000
+CHUNK_OVERLAP = 150
 
 
 def get_splitter(
@@ -12,8 +12,8 @@ def get_splitter(
     return RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
         chunk_overlap=chunk_overlap,
-        separators=["\n\n", "\n", ". ", " ", ""],  # try big breaks first
-        add_start_index=True,                      # adds metadata["start_index"]
+        separators=["\n\n", "\n", ". ", " ", ""],
+        add_start_index=True,
     )
 
 
@@ -25,13 +25,12 @@ def split_documents(
 ) -> list[Document]:
     """Split loaded pages/sections into chunks.
 
-    start_index lets you keep chunk numbering continuous when you
-    process a file in batches (e.g. 10 pages at a time).
+    start_index lets you keep chunk numbering continuous when processing
+    a file in batches.
     """
     splitter = get_splitter(chunk_size, chunk_overlap)
     chunks = splitter.split_documents(docs)
 
-    # drop empty or whitespace-only chunks (common in PDFs)
     chunks = [c for c in chunks if c.page_content.strip()]
 
     for i, chunk in enumerate(chunks, start=start_index):
