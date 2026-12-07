@@ -6,20 +6,20 @@ It is a Streamlit app backed by PostgreSQL with pgvector. Embeddings and answers
 
 ## Screenshots
 
-### Upload & Document List
-![Upload & Document List](screenshots/First.png)
+### 1. Landing Page & Document Upload
+![Landing Page & Document Upload](screenshots/First.png)
 
-### Document Summary
-![Document Summary](screenshots/Second.png)
+### 2. File Selected & Ready to Process
+![File Selected & Ready to Process](screenshots/Second.png)
 
-### Ask Questions (Chat)
-![Ask Questions](screenshots/Third.png)
+### 3. Document Processed & Sidebar History
+![Document Processed & Sidebar History](screenshots/Third.png)
 
-### Document Details & Chunks
-![Document Details](screenshots/Fourth.png)
+### 4. Generated Document Summary
+![Generated Document Summary](screenshots/Fourth.png)
 
-### Sidebar with Document History
-![Sidebar History](screenshots/Fifth.png)
+### 5. Ask Questions (Document Q&A with Sources)
+![Ask Questions](screenshots/Fifth.png)
 
 ## What it does
 
